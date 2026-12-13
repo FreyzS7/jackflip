@@ -1,9 +1,10 @@
 # Verification — v0.1.0
 
 Machine: Windows 11 26H2 (build 26300.9974), MSI B550M-A PRO (Realtek onboard), RTX 5060 Ti.
-Binary under test: MinGW build of commit `v0.1.0`, `jackflip.exe` 301 568 bytes,
+Binary under test on the PC: MinGW build of commit `e5811cc`, `jackflip.exe` 301 568 bytes,
 SHA-256 `c6fc86b6cb95b9664a720ee977f70dda7f5b7e739fcecb4950bb093c5ceacbf5`,
-installed at `E:\devtools\jackflip\v0.1.0\app\`. CI builds and tests the MSVC binary for releases.
+installed at `E:\devtools\jackflip\v0.1.0\app\`. The next commit (`2097a33`) only rewrote one
+byte→UTF-16 loop for a newer clippy lint. Release assets are the MSVC build CI makes from the tagged commit.
 
 Oracles are independent of jackflip's code: Windows' MMDevice API as read by `tools/recon` and
 `tools/probe` (separate C programs), Windows' process counters, the registry, and the
@@ -16,7 +17,7 @@ compiler/linters. Nothing below is jackflip reporting on itself.
 | `cargo test --lib` (18 tests: flip rules, unavailable targets, auto-pair on this PC's real layout, pin swap, role alignment, echo clicks, UTF-16 cut, config parsing incl. damaged files, startup flags, Run path matching) | pass |
 | `cargo clippy -- -D warnings`, Windows target | pass |
 | `cargo fmt --check` | pass |
-| CI on clean `windows-latest` (fmt, clippy, tests, MSVC build, size ≤ 400 KB) | see Actions |
+| CI on clean `windows-latest`, Rust 1.100 (fmt, clippy, tests, MSVC build, size ≤ 400 KB) | pass — 18/18 tests, MSVC `jackflip.exe` 209 408 bytes (run #2) |
 
 ## Measured on the target PC
 
