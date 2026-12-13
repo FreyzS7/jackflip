@@ -49,9 +49,10 @@ fn read_raw(
 
 fn run_value() -> Option<String> {
     let bytes = read_raw(RUN, RRF_RT_REG_SZ)?;
-    let wide: Vec<u16> = bytes
-        .chunks_exact(2)
-        .map(|c| u16::from_le_bytes([c[0], c[1]]))
+    let (units, _) = bytes.as_chunks::<2>();
+    let wide: Vec<u16> = units
+        .iter()
+        .map(|&c| u16::from_le_bytes(c))
         .take_while(|&u| u != 0)
         .collect();
     Some(String::from_utf16_lossy(&wide))
